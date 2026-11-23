@@ -1,513 +1,834 @@
-// --- Time and Date Sync ---
-function updateDateTime() {
-    const now = new Date();
-    
-    // Format hours and minutes
-    let hours = now.getHours();
-    let minutes = now.getMinutes();
-    hours = hours < 10 ? '0' + hours : hours;
-    minutes = minutes < 10 ? '0' + minutes : minutes;
-    const timeStr = `${hours}:${minutes}`;
-    
-    // Update status bar time
-    const statusTime = document.getElementById('statusTime');
-    if (statusTime) statusTime.textContent = timeStr;
-    
-    // Update widget time
-    const widgetTime = document.getElementById('widgetTime');
-    if (widgetTime) widgetTime.textContent = timeStr;
-    
-    // Update widget date
-    const widgetDate = document.getElementById('widgetDate');
-    if (widgetDate) {
-        const weeksZH = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
-        const weeksEN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-        const weeksJA = ['日', '月', '火', '水', '木', '金', '土'];
-        
-        const month = now.getMonth() + 1;
-        const date = now.getDate();
-        
-        if (currentLang === 'en') {
-            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            widgetDate.textContent = `${months[now.getMonth()]} ${date}, ${weeksEN[now.getDay()]}`;
-        } else if (currentLang === 'ja') {
-            widgetDate.textContent = `${month}月${date}日 (${weeksJA[now.getDay()]})`;
-        } else {
-            widgetDate.textContent = `${month}月${date}日 ${weeksZH[now.getDay()]}`;
-        }
-    }
-}
+// ============================================================
+// LiHan Chen Portfolio — 3-Column Interactive Showcase
+// ============================================================
 
-
-// --- Multi-language Translations Dictionary ---
 const translations = {
-    zh: {
-        profileTitle: "Android 開發者",
-        profileBio: "「我的使命是開發 App 直到世界不再需要它們為止。😄」",
-        resumeBtnText: "個人履歷",
-        sectionTitle: "作品集",
-        sectionSubtitle: "點擊手機內的 App 圖示以查看截圖與來源",
-        searchBarText: "搜尋手機內容...",
-        detailsPlaceholderTitle: "點擊上方的 App 圖示以查看截圖與來源",
-        detailsPlaceholderDesc: "將會在此處顯示專案的完整截圖與 GitHub 原始碼連結。",
-        viewSourceText: "查看 GitHub 原始碼",
-        screenshotTitle: "專案截圖 / UI 預覽",
-        closeBtnText: "關閉",
-        
-        // Project Detail Section Headers
-        overviewTitle: "專案概述",
-        techTitle: "採用技術",
-        
-        // Project Descriptions
-        japaneseDesc: "一款專為日語學習者設計的五十音練習應用程式。提供平假名、片假名的對照學習與發音練習功能，介面簡潔直覺，幫助初學者輕鬆掌握基礎日語發音。",
-        pizzaDesc: "一個比薩訂購客製化 Demo 應用程式。使用者可以瀏覽比薩目錄、選擇配料、客製化比薩大小，專注於流暢的 UI 動畫與使用者互動體驗。",
-        qrcraftDesc: "強大的 QR Code 掃描器與產生器。結合 CameraX 與 Google ML Kit 提供極速掃描體驗，並支援儲存歷史紀錄與產生自訂風格的 QR Code。",
-        vibeplayerDesc: "一款美觀、流暢的本地音樂播放器。提供專輯分類、播放清單管理，以及精美的音量視覺化波形面板，支援後台背景播放。",
-        moneymanagerDesc: "基於 Kotlin Multiplatform (KMP) 與 Compose Multiplatform 打造的跨平台記帳管理工具。支援 Android 與 iOS 雙平台，提供收支記帳與類別統計分析。",
-        smartstepDesc: "結合 Google Gemini AI 健走教練的現代化 Android 計步應用程式。具備即時步數追蹤、前台服務 (Foreground Service) 背景監控、每週數據分析圖表，採用 Clean Architecture (MVI 架構、Jetpack Compose、Room、Koin)。",
-        koalachaDesc: "專為手搖茶飲愛好者打造的現代化線上點餐與數位會員 Android App。採用 Multi-Module Clean Architecture 與 MVI 架構，結合 Firebase (Authentication & Cloud Firestore) 與 Room 資料庫實作 Offline-First 離線優先快取與版本化差量同步。具備 Shared Element 流暢轉場動畫、杯型/冰塊/甜度/加料多重客製化選單、購物車即時聯動、歷史訂單追蹤以及 ZXing 數位會員 QR Code 掃描集點功能。",
-        screenComingSoonTitle: "截圖即將推出",
-        screenComingSoonDesc: "UI 截圖正在準備中。歡迎點擊上方按鈕前往 GitHub 查看完整原始碼與 README！",
-        
-        // Resume Modal
-        modalRole: "Android 開發者 | Mobile Developer",
-        modalLocation: "📍 台北市，台灣",
-        modalAboutTitle: "關於我",
-        modalAboutText: "我是陳立翰 (LiHan)。作為一名 Android 開發者，我的使命是開發 App 直到世界不再需要它們為止！😄 我專注於行動裝置 App 開發，熱衷於實作乾淨的架構 (Clean Architecture)、MVI 設計模式以及 Jetpack Compose 聲明式 UI。近年來也積極投入 Kotlin Multiplatform (KMP) 跨平台開發領域。",
-        modalExpTitle: "工作經歷",
-        timelineNECTime: "2024.03 - 至今",
-        timelineNECRole: "Android Developer | NEC",
-        timelineNECLocation: "台灣台北內湖",
-        timelineNECBullet1: "使用 <strong>MVI 架構</strong> 與 <strong>Jetpack Compose</strong> 進行企業級客戶 App 專案開發。",
-        timelineNECBullet2: "負責定位、修正產品缺陷 (Bugs) 與實作全新客製化功能。",
-        timelineNECBullet3: "優化 Compose 渲染效能，提升 App 流暢度。",
-        timelineClaraTime: "2022.11 - 2025.01",
-        timelineClaraRole: "Mobile Developer | Clara",
-        timelineClaraLocation: "日本東京都港區",
-        timelineClaraBullet1: "使用 <strong>KMP (Kotlin Multiplatform)</strong> 進行跨平台專案前期調研與核心邏輯模組化開發。",
-        timelineClaraBullet2: "跨國團隊協作，使用英文與日文進行日常技術溝通與專案進度管理。",
-        modalEduTitle: "學歷背景",
-        timelineEduTime: "大學畢業",
-        timelineEduDegree: "資訊管理學系 (Information Management)",
-        timelineEduSchool: "德明財經科技大學 (Takming University of Science and Technology)",
-        modalSkillsTitle: "專業技能",
-        skillCat1: "行動開發 (Mobile)",
-        skillCat2: "架構與程式庫 (Libraries)",
-        skillCat3: "其他技術與語言"
-    },
-    en: {
-        profileTitle: "Android Developer",
-        profileBio: '"My mission is to develop apps until this world no longer needs them. 😄"',
-        resumeBtnText: "Resume",
-        sectionTitle: "Portfolio",
-        sectionSubtitle: "Click on the App icons inside the phone to view screenshots and source code",
-        searchBarText: "Search phone...",
-        detailsPlaceholderTitle: "Click on the App icons above to view screenshots and source code",
-        detailsPlaceholderDesc: "This section will display the app's full screenshot and its GitHub repository link.",
-        viewSourceText: "View Source on GitHub",
-        screenshotTitle: "Project Screenshot / UI Preview",
-        closeBtnText: "Close",
-        
-        // Project Detail Section Headers
-        overviewTitle: "Project Overview",
-        techTitle: "Technologies",
-        
-        // Project Descriptions
-        japaneseDesc: "A Japanese Kana learning application designed for beginners. It offers Hiragana and Katakana comparison charts, pronunciation guides, and interactive lessons with a clean and intuitive interface.",
-        pizzaDesc: "A pizza ordering and customization demo app. Users can browse a pizza catalog, choose toppings, and customize pizza sizes. It focuses on smooth UI animations and interactive experiences.",
-        qrcraftDesc: "A powerful QR code scanner and generator. Combining CameraX and Google ML Kit to provide high-speed scanning, it supports saving history and generating custom-styled QR codes.",
-        vibeplayerDesc: "An elegant and fluid local music player. Features album categorization, playlist management, and a beautiful dynamic visualizer panel, with full support for background audio playback.",
-        moneymanagerDesc: "A cross-platform money management tool built with Kotlin Multiplatform (KMP) and Compose Multiplatform. Supporting both Android and iOS, it provides expense tracking and category analytics.",
-        smartstepDesc: "A modern Android pedometer app featuring Google Gemini AI coaching, real-time step tracking with Foreground Service, weekly analytics, and Clean Architecture (MVI, Jetpack Compose, Room, Koin).",
-        koalachaDesc: "A modern beverage ordering & digital membership Android app built with Multi-Module Clean Architecture and MVI pattern. Combines Firebase (Auth & Cloud Firestore) with Room for Offline-First caching and version-driven synchronization. Features Shared Element transitions, extensive drink customization, real-time cart state management, order tracking, and a digital membership center with ZXing QR code.",
-        screenComingSoonTitle: "Screenshot Coming Soon",
-        screenComingSoonDesc: "UI screenshots are currently being prepared. Feel free to click the button above to view the source code and README on GitHub!",
-        
-        // Resume Modal
-        modalRole: "Android Developer | Mobile Developer",
-        modalLocation: "📍 Taipei City, Taiwan",
-        modalAboutTitle: "About Me",
-        modalAboutText: "I am LiHan Chen. As an Android Developer, my mission is to develop apps until this world no longer needs them! 😄 I focus on mobile app development, specializing in Clean Architecture, MVI pattern, and Jetpack Compose declarative UI. Recently, I've been actively working on Kotlin Multiplatform (KMP) cross-platform development.",
-        modalExpTitle: "Work Experience",
-        timelineNECTime: "2024.03 - Present",
-        timelineNECRole: "Android Developer | NEC",
-        timelineNECLocation: "Neihu, Taipei, Taiwan",
-        timelineNECBullet1: "Developed enterprise-level client applications using <strong>MVI architecture</strong> and <strong>Jetpack Compose</strong>.",
-        timelineNECBullet2: "Responsible for debugging and implementing new customized features.",
-        timelineNECBullet3: "Optimized Compose rendering performance to improve app responsiveness.",
-        timelineClaraTime: "2022.11 - 2025.01",
-        timelineClaraRole: "Mobile Developer | Clara",
-        timelineClaraLocation: "Minato-ku, Tokyo, Japan",
-        timelineClaraBullet1: "Conducted research on <strong>KMP (Kotlin Multiplatform)</strong> and modularized core logic for cross-platform apps.",
-        timelineClaraBullet2: "Collaborated in multinational teams, communicating daily in English and Japanese.",
-        modalEduTitle: "Education",
-        timelineEduTime: "Graduated",
-        timelineEduDegree: "Department of Information Management",
-        timelineEduSchool: "Takming University of Science and Technology",
-        modalSkillsTitle: "Professional Skills",
-        skillCat1: "Mobile Development",
-        skillCat2: "Architecture & Libraries",
-        skillCat3: "Other Technologies & Languages"
-    },
-    ja: {
-        profileTitle: "Androidデベロッパー",
-        profileBio: "「この世界にアプリが必要なくなるまで、アプリを開発し続けることが私の使命です。😄」",
-        resumeBtnText: "履歴書",
-        sectionTitle: "ポートフォリオ",
-        sectionSubtitle: "スマートフォンのアプリアイコンをクリックして、スクリーンショットとソースコードを表示します",
-        searchBarText: "端末内を検索...",
-        detailsPlaceholderTitle: "上のアプリアイコンをクリックして、スクリーンショットとソースコードを表示します",
-        detailsPlaceholderDesc: "ここには、プロジェクトのスクリーンショットとGitHubソースコードへのリンクが表示されます。",
-        viewSourceText: "GitHubでソースコードを表示",
-        screenshotTitle: "プロジェクトのスクリーンショット / UIプレビュー",
-        closeBtnText: "閉じる",
-        
-        // Project Detail Section Headers
-        overviewTitle: "プロジェクト概要",
-        techTitle: "採用技術",
-        
-        // Project Descriptions
-        japaneseDesc: "日本語学習者のために設計された五十音練習アプリです。平仮名と片仮名の対照表、発音練習機能を提供し、シンプルで直感的なインターフェースで初学者が日本語の基礎を容易に習得できるようサポートします。",
-        pizzaDesc: "ピザ注文・カスタマイズのデモアプリです。ユーザーはピザのカタログを閲覧し、トッピングを選択してサイズをカスタマイズできます。スムーズなUIアニメーションとインタラクティブなユーザー体験に注力しています。",
-        qrcraftDesc: "強力なQRコードスキャナーおよび生成アプリです。CameraXとGoogle ML Kitを組み合わせて高速スキャンを提供し、スキャン履歴の保存やカスタマイズされたスタイルのQRコード生成をサポートします。",
-        vibeplayerDesc: "美しく滑らかなローカル音楽プレーヤーです。アルバム分類、プレイリスト管理、美しいダイナミックなビジュアライザーパネルを提供し、バックグラウンド再生を完全にサポートしています。",
-        moneymanagerDesc: "Kotlin Multiplatform（KMP）とCompose Multiplatformで構築されたクロスプラットフォーム家計簿ツールです。AndroidとiOSの両方をサポートし、収支の記録やカテゴリ別の分析機能を提供します。",
-        smartstepDesc: "Google Gemini AIウォーキングコーチを統合したモダンなAndroid歩数計アプリです。リアルタイムの歩数計測、フォアグラウンドサービスによるバックグラウンド監視、週間分析レポートを提供し、Clean Architecture（MVI、Jetpack Compose、Room、Koin）を採用しています。",
-        koalachaDesc: "ティードリンク愛好家のために設計されたモダンなオンライン注文＆デジタル会員Androidアプリ。マルチモジュール設計とMVI＋Clean Architectureを採用し、Firebase（Auth & Cloud Firestore）とRoomを連携させたオフラインファースト同期メカニズムを実装。共有要素遷移（Shared Element）による滑らかなアニメーション、サイズ・氷・甘さ・トッピングの細かなカスタム注文、リアルタイムカート管理、注文履歴追跡、ZXingによるデジタル会員QRコード機能を備えています。",
-        screenComingSoonTitle: "スクリーンショット準備中",
-        screenComingSoonDesc: "UIスクリーンショットは現在準備中です。上のボタンからGitHubでソースコードと詳細をご確認いただけます。",
-        
-        // Resume Modal
-        modalRole: "Androidデベロッパー | モバイルデベロッパー",
-        modalLocation: "📍 台湾台北市",
-        modalAboutTitle: "自己紹介",
-        modalAboutText: "陳立翰（LiHan）と申します。Androidデベロッパーとして、「この世界にアプリが必要なくなるまで、アプリを開発し続けること」をミッションとしています！😄 モバイルアプリ開発に特化し、クリーンアーキテクチャ（Clean Architecture）、MVIパターン、Jetpack Composeによる宣言型UIの実裝に注力しています。近年はKotlin Multiplatform（KMP）によるクロスプラットフォーム開発にも積極的に取り組んでいます。",
-        modalExpTitle: "職歴",
-        timelineNECTime: "2024.03 - 現在",
-        timelineNECRole: "Androidデベロッパー | NEC",
-        timelineNECLocation: "台湾台北内湖",
-        timelineNECBullet1: "<strong>MVIアーキテクチャ</strong>と<strong>Jetpack Compose</strong>を用いた企業向けクライアントアプリの開発。",
-        timelineNECBullet2: "バグ修正および新規カスタマイズ機能の実裝を担当。",
-        timelineNECBullet3: "Composeのレンダリングパフォーマンスを最適化し、アプリの応答性を向上。",
-        timelineClaraTime: "2022.11 - 2025.01",
-        timelineClaraRole: "モバイルデベロッパー | クララオンライン",
-        timelineClaraLocation: "東京都港区",
-        timelineClaraBullet1: "<strong>KMP (Kotlin Multiplatform)</strong>を用いたクロスプラットフォームプロジェクトの先行調査およびコアロジックのモジュール開発。",
-        timelineClaraBullet2: "多国籍チームと連携し、英語と日本語を用いて日常的な技術コミュニケーションと進捗管理を遂行。",
-        modalEduTitle: "学歴",
-        timelineEduTime: "卒業",
-        timelineEduDegree: "情報管理学科",
-        timelineEduSchool: "徳明財経科技大学",
-        modalSkillsTitle: "専門スキル",
-        skillCat1: "モバイル開発",
-        skillCat2: "アーキテクチャ & ライブラリ",
-        skillCat3: "その他技術 & 言語"
-    }
+  zh: {
+    profileTitle: "Android 開發者 · KMP 工程師",
+    profileBio: "「我的使命是開發 App 直到世界不再需要它們為止。」",
+    launcherHint: "點擊 App 查看截圖與介紹",
+    overviewLabel: "專案簡介",
+    techLabel: "技術棧",
+    stageHint: "點擊圖片可放大檢視",
+    githubBtnText: "GitHub",
+  },
+  en: {
+    profileTitle: "Android Developer · KMP Engineer",
+    profileBio:
+      '"My mission is to develop apps until this world no longer needs them."',
+    launcherHint: "Tap an app to preview screenshots",
+    overviewLabel: "Overview",
+    techLabel: "Tech Stack",
+    stageHint: "Click image to zoom",
+    githubBtnText: "GitHub",
+  },
+  ja: {
+    profileTitle: "Android 開発者 · KMP エンジニア",
+    profileBio:
+      "「この世界にアプリが必要なくなるまで、開発し続けることが私の使命です。」",
+    launcherHint: "アプリをタップして画面を表示",
+    overviewLabel: "プロジェクト概要",
+    techLabel: "技術スタック",
+    stageHint: "画像クリックで拡大表示",
+    githubBtnText: "GitHub",
+  },
 };
 
-let currentLang = 'en';
+const projects = [
+  {
+    id: "localvault",
+    name: "LocalVault",
+    shortName: "LocalVault",
+    icon: "app_icons/LocalVault.png",
+    github: "https://github.com/encorex32268/LocalVault",
+    playStore: "https://play.google.com/store/apps/details?id=com.lihan.localvault",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "零網路權限離線密碼保險庫",
+      en: "100% offline zero-network password vault",
+      ja: "完全オフラインの暗号化パスワード管理",
+    },
+    highlight: {
+      zh: "零網路權限 · AES-256-GCM",
+      en: "Zero Network · AES-256-GCM",
+      ja: "通信権限なし · AES-256-GCM",
+    },
+    tech: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Clean Architecture",
+      "MVI",
+      "AES-256-GCM",
+      "Biometric",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/LocalVault_1.webp",
+        label: { zh: "主頁列表", en: "Vault Home", ja: "ホーム" },
+      },
+      {
+        src: "app_screen/LocalVault_2.webp",
+        label: { zh: "展開詳情", en: "Expanded Entry", ja: "詳細表示" },
+      },
+      {
+        src: "app_screen/LocalVault_3.webp",
+        label: { zh: "新增憑證", en: "Create Entry", ja: "新規作成" },
+      },
+    ],
+    desc: {
+      zh: "100% 離線、零網路權限的 Android 密碼與憑證管理工具。採用硬體級 AES-256-GCM 加密、生物辨識解鎖、加密附件與本地備份，以 Kotlin、Jetpack Compose 與 Clean Architecture (MVI) 打造。",
+      en: "100% offline, zero-network Android password and credential manager with hardware-backed AES-256-GCM encryption, biometric unlock, encrypted attachments, and local backup, built with Kotlin, Jetpack Compose, and Clean Architecture (MVI).",
+      ja: "インターネット権限を一切持たない完全オフラインの Android パスワード管理アプリ。ハードウェア保護の AES-256-GCM 暗号化、生体認証、暗号化添付ファイルとローカルバックアップを備えています。",
+    },
+  },
+  {
+    id: "qrnest",
+    name: "QRNest",
+    shortName: "QRNest",
+    icon: "app_icons/QRNest.png",
+    github: "https://github.com/encorex32268/QRNest",
+    platform: {
+      zh: "Android · iOS (KMP)",
+      en: "Android · iOS (KMP)",
+      ja: "Android · iOS (KMP)",
+    },
+    tagline: {
+      zh: "跨平台 QR Code 掃描與產生器",
+      en: "Cross-platform QR scanner & generator",
+      ja: "クロスプラットフォーム QR スキャン＆生成",
+    },
+    highlight: {
+      zh: "Compose Multiplatform",
+      en: "Compose Multiplatform",
+      ja: "Compose Multiplatform",
+    },
+    tech: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Clean Architecture",
+      "MVI",
+      "Room",
+      "Koin",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/QRNest_1.webp",
+        label: { zh: "即時掃描", en: "Scanner", ja: "スキャン" },
+      },
+      {
+        src: "app_screen/QRNest_2.webp",
+        label: { zh: "產生 QR", en: "Create QR", ja: "QR 生成" },
+      },
+      {
+        src: "app_screen/QRNest_3.webp",
+        label: { zh: "歷史紀錄", en: "History", ja: "履歴" },
+      },
+      {
+        src: "app_screen/QRNest_4.webp",
+        label: { zh: "預覽儲存", en: "Preview", ja: "プレビュー" },
+      },
+    ],
+    desc: {
+      zh: "使用 Kotlin Multiplatform 與 Compose Multiplatform 開發的雙平台 QR Code 掃描、產生與歷史管理 App，同時支援 Android 與 iOS，結合 Clean Architecture、MVI、Room 與 Koin。",
+      en: "A Kotlin Multiplatform & Compose Multiplatform QR code scanner, generator, and history manager for Android and iOS, built with Clean Architecture, MVI, Room, and Koin.",
+      ja: "Kotlin Multiplatform と Compose Multiplatform で構築した Android / iOS 両対応の QR コードスキャナー・生成・履歴管理アプリ。Clean Architecture、MVI、Room、Koin を採用しています。",
+    },
+  },
+  {
+    id: "koalacha",
+    name: "Koalacha",
+    shortName: "Koalacha",
+    icon: "app_icons/Koalacha_Gongcha.png",
+    github: "https://github.com/encorex32268/Koalacha-Gongcha",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "手搖飲線上點餐與數位會員",
+      en: "Beverage ordering & digital membership",
+      ja: "ドリンク注文＆デジタル会員アプリ",
+    },
+    highlight: {
+      zh: "Multi-Module · Offline-First",
+      en: "Multi-Module · Offline-First",
+      ja: "マルチモジュール · オフライン対応",
+    },
+    tech: [
+      "Jetpack Compose",
+      "Multi-Module",
+      "Clean Architecture",
+      "MVI",
+      "Firebase",
+      "Room",
+      "Koin",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/Koalacha_Gongcha_0.webp",
+        label: { zh: "登入", en: "Login", ja: "ログイン" },
+      },
+      {
+        src: "app_screen/Koalacha_Gongcha_1.webp",
+        label: { zh: "飲品菜單", en: "Menu", ja: "メニュー" },
+      },
+      {
+        src: "app_screen/Koalacha_Gongcha_2.webp",
+        label: { zh: "飲品客製", en: "Customize", ja: "カスタム" },
+      },
+      {
+        src: "app_screen/Koalacha_Gongcha_3.webp",
+        label: { zh: "選擇門市", en: "Stores", ja: "店舗選択" },
+      },
+      {
+        src: "app_screen/Koalacha_Gongcha_4.webp",
+        label: { zh: "購物車", en: "Cart", ja: "カート" },
+      },
+      {
+        src: "app_screen/Koalacha_Gongcha_5.webp",
+        label: { zh: "歷史訂單", en: "Orders", ja: "注文履歴" },
+      },
+    ],
+    desc: {
+      zh: "採用 Multi-Module Clean Architecture 與 MVI 打造的手搖飲點餐與會員 App。結合 Firebase Auth / Firestore 與 Room 實作 Offline-First 差量同步，包含客製化冰塊甜度加料、即時購物車與會員 QR Code。",
+      en: "A modern beverage ordering and digital membership Android app built with Multi-Module Clean Architecture, MVI, Firebase (Auth & Firestore), and Room for Offline-First sync, custom drink options, and member QR codes.",
+      ja: "マルチモジュール構成の Clean Architecture と MVI で構築したドリンク注文＆会員アプリ。Firebase と Room によるオフラインファースト同期、細かなカスタマイズ注文、会員 QR コードを備えています。",
+    },
+  },
+  {
+    id: "smartstep",
+    name: "SmartStep",
+    shortName: "SmartStep",
+    icon: "app_icons/SmartStep.png",
+    github: "https://github.com/encorex32268/SmartStep",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "整合 Gemini AI 教練的計步器",
+      en: "Pedometer with Gemini AI coaching",
+      ja: "Gemini AI コーチ搭載の歩数計",
+    },
+    highlight: {
+      zh: "Gemini AI · 背景即時追蹤",
+      en: "Gemini AI · Foreground Tracking",
+      ja: "Gemini AI · バックグラウンド計測",
+    },
+    tech: [
+      "Jetpack Compose",
+      "Gemini AI",
+      "Clean Architecture",
+      "MVI",
+      "Room",
+      "Koin",
+      "Foreground Service",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/SmartStep_1.webp",
+        label: { zh: "計步儀表板", en: "Dashboard", ja: "ダッシュボード" },
+      },
+      {
+        src: "app_screen/SmartStep_2.webp",
+        label: { zh: "AI 教練", en: "AI Coach", ja: "AI コーチ" },
+      },
+      {
+        src: "app_screen/SmartStep_3.webp",
+        label: { zh: "週報分析", en: "Weekly Report", ja: "週間レポート" },
+      },
+    ],
+    desc: {
+      zh: "結合 Google Gemini AI 健走教練的現代化 Android 計步 App。支援 Foreground Service 背景即時記步、每週步行數據圖表與個人化建議，採用 Clean Architecture、MVI、Room 與 Koin。",
+      en: "A modern Android pedometer featuring Google Gemini AI coaching, real-time step tracking via Foreground Service, and weekly analytics charts, built with Clean Architecture, MVI, Room, and Koin.",
+      ja: "Google Gemini AI ウォーキングコーチを統合した Android 歩数計アプリ。フォアグラウンドサービスによるリアルタイム計測と週間分析チャートを Clean Architecture と MVI で実装しています。",
+    },
+  },
+  {
+    id: "vibeplayer",
+    name: "VibePlayer",
+    shortName: "VibePlayer",
+    icon: "app_icons/VibePlayer.webp",
+    github: "https://github.com/encorex32268/VibePlayer",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "現代化離線 Android 音樂播放器",
+      en: "Modern offline Android music player",
+      ja: "モダンなオフライン音楽プレーヤー",
+    },
+    highlight: {
+      zh: "100% 離線 · Media3 ExoPlayer",
+      en: "100% Offline · Media3 ExoPlayer",
+      ja: "完全オフライン · Media3 ExoPlayer",
+    },
+    tech: [
+      "Jetpack Compose",
+      "Clean Architecture",
+      "MVI",
+      "Media3 ExoPlayer",
+      "Room",
+      "Koin",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/VibePlayer_1.webp",
+        label: { zh: "歌曲清單", en: "Track List", ja: "曲リスト" },
+      },
+      {
+        src: "app_screen/VibePlayer_2.webp",
+        label: { zh: "播放畫面", en: "Now Playing", ja: "再生画面" },
+      },
+      {
+        src: "app_screen/VibePlayer_3.webp",
+        label: { zh: "播放清單", en: "Playlist", ja: "プレイリスト" },
+      },
+    ],
+    desc: {
+      zh: "採用 Clean Architecture 與 MVI 架構打造的離線音樂播放器，結合 Jetpack Compose 聲明式 UI、Media3 ExoPlayer 音訊引擎、背景播放服務、Room 本地資料庫與 Koin 依賴注入。",
+      en: "A modern offline Android music player built with Clean Architecture, MVI, Jetpack Compose, Media3 ExoPlayer, Room database, and Koin dependency injection with playlist management and background playback.",
+      ja: "Clean Architecture と MVI で構築したオフライン音楽プレーヤー。Jetpack Compose、Media3 ExoPlayer、Room、Koin を組み合わせ、プレイリスト管理とバックグラウンド再生に対応しています。",
+    },
+  },
+  {
+    id: "moneymanager",
+    name: "MoneyManager",
+    shortName: "MoneyManager",
+    icon: "app_icons/MonenyManager.webp",
+    github: "https://github.com/encorex32268/MoneyManagerKMP",
+    playStore: "https://play.google.com/store/apps/details?id=com.lihan.moneymanager",
+    platform: {
+      zh: "Android · iOS (KMP)",
+      en: "Android · iOS (KMP)",
+      ja: "Android · iOS (KMP)",
+    },
+    tagline: {
+      zh: "跨平台收支記帳與分類統計",
+      en: "Cross-platform expense tracker",
+      ja: "クロスプラットフォーム家計簿",
+    },
+    highlight: {
+      zh: "Android & iOS 共用程式碼",
+      en: "Shared Android & iOS",
+      ja: "Android・iOS 共通コード",
+    },
+    tech: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "SQLDelight",
+      "Ktor",
+      "MVI",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/MoneyManager_1.webp",
+        label: { zh: "收支明細", en: "Transactions", ja: "収支一覧" },
+      },
+      {
+        src: "app_screen/MoneyManager_2.webp",
+        label: { zh: "分類統計", en: "Breakdown", ja: "カテゴリ分析" },
+      },
+      {
+        src: "app_screen/MoneyManager_3.webp",
+        label: { zh: "快速記帳", en: "Add Expense", ja: "支出入力" },
+      },
+      {
+        src: "app_screen/MoneyManager_4.webp",
+        label: { zh: "自訂分類", en: "Categories", ja: "カテゴリ編集" },
+      },
+      {
+        src: "app_screen/MoneyManager_5.webp",
+        label: { zh: "趨勢圖表", en: "Trends", ja: "推移グラフ" },
+      },
+    ],
+    desc: {
+      zh: "基於 Kotlin Multiplatform (KMP) 與 Compose Multiplatform 打造的跨平台記帳管理工具。同時支援 Android 與 iOS，提供日常收支紀錄、分類圖表與清楚的資產統計。",
+      en: "A cross-platform personal finance and expense tracker built with Kotlin Multiplatform and Compose Multiplatform, supporting both Android and iOS with category analytics and clean reporting.",
+      ja: "Kotlin Multiplatform（KMP）と Compose Multiplatform で開発した家計簿アプリ。Android と iOS の両方をサポートし、収支記録とカテゴリ別統計を提供します。",
+    },
+  },
+  {
+    id: "lazypizza",
+    name: "LazyPizza",
+    shortName: "LazyPizza",
+    icon: "app_icons/LazyPizza.png",
+    github: "https://github.com/encorex32268/LazyPizza",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "比薩外送訂購與客製化配料",
+      en: "Pizza delivery & customization app",
+      ja: "ピザ注文＆トッピングカスタム",
+    },
+    highlight: {
+      zh: "客製化 UI 與結帳流程",
+      en: "Custom UI & Checkout Flow",
+      ja: "カスタム UI & 注文フロー",
+    },
+    tech: ["Kotlin", "Jetpack Compose", "Coroutines", "StateFlow", "Room", "MVVM"],
+    screenshots: [
+      {
+        src: "app_screen/LazyPizza_1.webp",
+        label: { zh: "餐點菜單", en: "Menu", ja: "メニュー" },
+      },
+      {
+        src: "app_screen/LazyPizza_2.webp",
+        label: { zh: "購物車", en: "Cart", ja: "カート" },
+      },
+      {
+        src: "app_screen/LazyPizza_3.webp",
+        label: { zh: "配料客製", en: "Toppings", ja: "トッピング" },
+      },
+      {
+        src: "app_screen/LazyPizza_4.webp",
+        label: { zh: "歷史訂單", en: "Orders", ja: "注文履歴" },
+      },
+    ],
+    desc: {
+      zh: "使用 Kotlin 與 Jetpack Compose 打造的比薩外送訂購 App。著重於商品瀏覽、配料與尺寸客製化、流暢的狀態管理與完整結帳流程設計。",
+      en: "An Android pizza delivery app built with Kotlin and Jetpack Compose, demonstrating clean state management, custom UI components for product discovery, topping customization, and checkout flows.",
+      ja: "Kotlin と Jetpack Compose で制作したピザ注文アプリ。商品一覧、トッピングやサイズのカスタマイズ、滑らかな状態管理とチェックアウト体験に注力しています。",
+    },
+  },
+  {
+    id: "japanese",
+    name: "日本語五十音",
+    shortName: "日本語五十音",
+    icon: "app_icons/日本語五十音.png",
+    github: "https://github.com/encorex32268/JPracticePublic",
+    playStore: "https://play.google.com/store/apps/details?id=chen.example.lee.jppractice",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "日語平片假名學習與發音練習",
+      en: "Japanese Kana learning & review",
+      ja: "日本語五十音の学習・復習アプリ",
+    },
+    highlight: {
+      zh: "Clean Architecture · 本地化學習",
+      en: "Clean Architecture · Localized",
+      ja: "Clean Architecture · 学習支援",
+    },
+    tech: ["Kotlin", "Jetpack Compose", "Coroutines", "Clean Architecture", "MVVM", "Room"],
+    screenshots: [
+      {
+        src: "app_screen/JPractice_1.webp",
+        label: { zh: "五十音表", en: "Kana Chart", ja: "五十音表" },
+      },
+      {
+        src: "app_screen/JPractice_2.webp",
+        label: { zh: "練習設定", en: "Quiz Setup", ja: "練習設定" },
+      },
+      {
+        src: "app_screen/JPractice_3.webp",
+        label: { zh: "測驗練習", en: "Quiz", ja: "クイズ" },
+      },
+      {
+        src: "app_screen/JPractice_4.webp",
+        label: { zh: "單字庫", en: "Vocabulary", ja: "単語帳" },
+      },
+    ],
+    desc: {
+      zh: "專為日語初學者設計的五十音學習與複習 App。提供平假名、片假名對照與發音練習，介面簡潔直覺，採用 Clean Architecture 與 Jetpack Compose 實作。",
+      en: "A localized Japanese Kana learning and review app built with Kotlin and Jetpack Compose, offering Hiragana/Katakana charts, pronunciation practice, and clean state management.",
+      ja: "日本語初学者のための五十音学習・復習アプリ。平仮名・片仮名の対照表や発音練習をシンプルで直感的な UI で提供します。",
+    },
+  },
+];
+
+// ============================================================
+// Locale / Region Auto-Detection
+// Japan -> ja | Chinese-speaking regions -> zh | Others -> en
+// ============================================================
+
+const ZH_TIMEZONES = new Set([
+  "Asia/Taipei",
+  "Asia/Hong_Kong",
+  "Asia/Macau",
+  "Asia/Shanghai",
+  "Asia/Chongqing",
+  "Asia/Harbin",
+  "Asia/Urumqi",
+]);
+
+function detectDefaultLanguage() {
+  const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ""];
+
+  const primary = (candidates[0] || "").toLowerCase();
+  if (primary === "ja" || primary.startsWith("ja-") || primary.endsWith("-jp")) {
+    return "ja";
+  }
+  if (
+    primary === "zh" ||
+    primary.startsWith("zh-") ||
+    primary.endsWith("-tw") ||
+    primary.endsWith("-hk") ||
+    primary.endsWith("-mo") ||
+    primary.endsWith("-cn")
+  ) {
+    return "zh";
+  }
+
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz === "Asia/Tokyo") return "ja";
+    if (ZH_TIMEZONES.has(tz)) return "zh";
+  } catch {}
+
+  return "en";
+}
+
+// ============================================================
+// State
+// ============================================================
+
+let currentLang = detectDefaultLanguage();
+let activeProjectIndex = 0;
+let activeShotIndex = 0;
+
+// ============================================================
+// DOM References
+// ============================================================
+
+const appGrid = document.getElementById("appGrid");
+const showcaseIcon = document.getElementById("showcaseIcon");
+const showcasePlatform = document.getElementById("showcasePlatform");
+const showcaseTagline = document.getElementById("showcaseTagline");
+const showcaseTitle = document.getElementById("showcaseTitle");
+const showcaseGithub = document.getElementById("showcaseGithub");
+const showcaseTech = document.getElementById("showcaseTech");
+const showcaseScreenshot = document.getElementById("showcaseScreenshot");
+const showcaseDesc = document.getElementById("showcaseDesc");
+const showcaseHighlight = document.getElementById("showcaseHighlight");
+const showcasePlayStore = document.getElementById("showcasePlayStore");
+const pagerCount = document.getElementById("pagerCount");
+const prevAppBtn = document.getElementById("prevAppBtn");
+const nextAppBtn = document.getElementById("nextAppBtn");
+const prevShotBtn = document.getElementById("prevShotBtn");
+const nextShotBtn = document.getElementById("nextShotBtn");
+const shotThumbs = document.getElementById("shotThumbs");
+const screenshotTrigger = document.getElementById("screenshotTrigger");
+
+// ============================================================
+// Theme Toggle (per modern-web-guidance dark-mode-toggle)
+// ============================================================
+
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const themeToggleBtn = document.getElementById("themeToggle");
+const darkMediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+function getStoredScheme() {
+  try {
+    const value = localStorage.getItem("color-scheme");
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyScheme(storedValue) {
+  colorSchemeMeta.content = storedValue ?? "light dark";
+}
+
+function toggleTheme() {
+  const systemScheme = darkMediaQuery.matches ? "dark" : "light";
+  const renderedScheme = getStoredScheme() ?? systemScheme;
+  const targetScheme = renderedScheme === "dark" ? "light" : "dark";
+
+  if (targetScheme !== systemScheme) {
+    try {
+      localStorage.setItem("color-scheme", targetScheme);
+    } catch {}
+    applyScheme(targetScheme);
+  } else {
+    try {
+      localStorage.removeItem("color-scheme");
+    } catch {}
+    applyScheme(null);
+  }
+}
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener("click", toggleTheme);
+}
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "color-scheme") {
+    applyScheme(getStoredScheme());
+  }
+});
+
+// ============================================================
+// Phone Status Bar & Clock Widget
+// ============================================================
+
+function updateClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const timeStr = `${hh}:${mm}`;
+
+  const statusTime = document.getElementById("statusTime");
+  if (statusTime) statusTime.textContent = timeStr;
+
+  const widgetTime = document.getElementById("widgetTime");
+  if (widgetTime) widgetTime.textContent = timeStr;
+
+  const widgetDate = document.getElementById("widgetDate");
+  if (widgetDate) {
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+    if (currentLang === "en") {
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const weeks = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      widgetDate.textContent = `${weeks[now.getDay()]}, ${months[now.getMonth()]} ${day}`;
+    } else if (currentLang === "ja") {
+      const weeks = ["日", "月", "火", "水", "木", "金", "土"];
+      widgetDate.textContent = `${month}月${day}日（${weeks[now.getDay()]}）`;
+    } else {
+      const weeks = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+      widgetDate.textContent = `${month}月${day}日 ${weeks[now.getDay()]}`;
+    }
+  }
+}
+
+// ============================================================
+// Render Phone Launcher Grid
+// ============================================================
+
+function renderAppGrid() {
+  appGrid.innerHTML = "";
+  projects.forEach((project, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "app-item" + (index === activeProjectIndex ? " active" : "");
+    btn.setAttribute("role", "option");
+    btn.setAttribute("aria-selected", String(index === activeProjectIndex));
+    btn.dataset.index = String(index);
+
+    btn.innerHTML = `
+      <span class="app-icon-frame">
+        <img src="${project.icon}" alt="${project.name}" class="app-icon-img" loading="lazy">
+      </span>
+      <span class="app-name">${project.shortName}</span>
+    `;
+
+    btn.addEventListener("click", () => selectProject(index));
+    appGrid.appendChild(btn);
+  });
+}
+
+// ============================================================
+// Render Center Screenshot Stage & Right Details Column
+// ============================================================
+
+function selectProject(index, keepShotIndex = false) {
+  const total = projects.length;
+  activeProjectIndex = ((index % total) + total) % total;
+  if (!keepShotIndex) activeShotIndex = 0;
+
+  const project = projects[activeProjectIndex];
+
+  appGrid.querySelectorAll(".app-item").forEach((el, idx) => {
+    const isActive = idx === activeProjectIndex;
+    el.classList.toggle("active", isActive);
+    el.setAttribute("aria-selected", String(isActive));
+  });
+
+  showcaseIcon.src = project.icon;
+  showcaseIcon.alt = project.name;
+  showcasePlatform.textContent = project.platform[currentLang];
+  showcaseTagline.textContent = project.tagline[currentLang];
+  showcaseTitle.textContent = project.name;
+  showcaseGithub.href = project.github;
+  pagerCount.textContent = `${activeProjectIndex + 1} / ${total}`;
+
+  showcaseTech.innerHTML = project.tech
+    .map((tag) => `<span class="tech-tag">${tag}</span>`)
+    .join("");
+
+  showcaseDesc.textContent = project.desc[currentLang];
+  showcaseHighlight.textContent = project.highlight[currentLang];
+
+  if (showcasePlayStore) {
+    if (project.playStore) {
+      showcasePlayStore.href = project.playStore;
+      showcasePlayStore.classList.remove("hidden");
+    } else {
+      showcasePlayStore.removeAttribute("href");
+      showcasePlayStore.classList.add("hidden");
+    }
+  }
+
+  renderScreenshots(project);
+}
+
+function renderScreenshots(project) {
+  const shots = project.screenshots;
+  if (activeShotIndex >= shots.length) activeShotIndex = 0;
+  const activeShot = shots[activeShotIndex];
+
+  showcaseScreenshot.classList.add("is-switching");
+  const nextSrc = activeShot.src;
+  const nextAlt = `${project.name} — ${activeShot.label[currentLang]}`;
+
+  showcaseScreenshot.onload = () => {
+    showcaseScreenshot.classList.remove("is-switching");
+  };
+  showcaseScreenshot.src = nextSrc;
+  showcaseScreenshot.alt = nextAlt;
+  if (showcaseScreenshot.complete) {
+    showcaseScreenshot.classList.remove("is-switching");
+  }
+
+  const hasMultiple = shots.length > 1;
+  prevShotBtn.classList.toggle("hidden", !hasMultiple);
+  nextShotBtn.classList.toggle("hidden", !hasMultiple);
+
+  shotThumbs.innerHTML = "";
+  if (hasMultiple) {
+    shots.forEach((shot, idx) => {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.role = "tab";
+      tab.className = "shot-thumb-btn" + (idx === activeShotIndex ? " active" : "");
+      tab.setAttribute("aria-selected", String(idx === activeShotIndex));
+      tab.textContent = shot.label[currentLang];
+      tab.addEventListener("click", () => {
+        activeShotIndex = idx;
+        renderScreenshots(project);
+      });
+      shotThumbs.appendChild(tab);
+    });
+  }
+}
+
+prevAppBtn.addEventListener("click", () => selectProject(activeProjectIndex - 1));
+nextAppBtn.addEventListener("click", () => selectProject(activeProjectIndex + 1));
+
+prevShotBtn.addEventListener("click", () => {
+  const shots = projects[activeProjectIndex].screenshots;
+  activeShotIndex = (activeShotIndex - 1 + shots.length) % shots.length;
+  renderScreenshots(projects[activeProjectIndex]);
+});
+
+nextShotBtn.addEventListener("click", () => {
+  const shots = projects[activeProjectIndex].screenshots;
+  activeShotIndex = (activeShotIndex + 1) % shots.length;
+  renderScreenshots(projects[activeProjectIndex]);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (document.querySelector("dialog[open]")) return;
+  if (e.key === "ArrowLeft") {
+    selectProject(activeProjectIndex - 1);
+  } else if (e.key === "ArrowRight") {
+    selectProject(activeProjectIndex + 1);
+  }
+});
+
+// ============================================================
+// Language Switcher
+// ============================================================
 
 function setLanguage(lang) {
-    currentLang = lang;
-    
-    // Set document lang attribute for typography & localized font rules
-    const htmlLangMap = { zh: 'zh-TW', en: 'en', ja: 'ja' };
-    document.documentElement.lang = htmlLangMap[lang] || 'zh-TW';
-    
-    // Update active lang buttons
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        if (btn.getAttribute('data-lang') === lang) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
-    });
-    
-    const t = translations[lang];
-    if (!t) return;
-    
-    // Perform DOM translation replacements
-    document.getElementById('profileTitle').textContent = t.profileTitle;
-    document.getElementById('profileBio').textContent = t.profileBio;
-    document.getElementById('resumeBtnText').textContent = t.resumeBtnText;
-    document.getElementById('sectionTitle').textContent = t.sectionTitle;
-    document.getElementById('sectionSubtitle').textContent = t.sectionSubtitle;
-    document.getElementById('searchBarText').textContent = t.searchBarText;
-    
-    document.getElementById('detailsPlaceholderTitle').textContent = t.detailsPlaceholderTitle;
-    document.getElementById('detailsPlaceholderDesc').textContent = t.detailsPlaceholderDesc;
-    
-    // Modal translations
-    document.getElementById('modalRole').textContent = t.modalRole;
-    document.getElementById('modalLocation').textContent = t.modalLocation;
-    document.getElementById('modalAboutTitle').textContent = t.modalAboutTitle;
-    document.getElementById('modalAboutText').textContent = t.modalAboutText;
-    document.getElementById('modalExpTitle').textContent = t.modalExpTitle;
-    document.getElementById('modalEduTitle').textContent = t.modalEduTitle;
-    document.getElementById('modalSkillsTitle').textContent = t.modalSkillsTitle;
-    document.getElementById('closeModalFooterBtn').textContent = t.closeBtnText;
-    
-    // Timeline items
-    document.getElementById('timelineNECTime').textContent = t.timelineNECTime;
-    document.getElementById('timelineNECRole').innerHTML = t.timelineNECRole;
-    document.getElementById('timelineNECLocation').textContent = t.timelineNECLocation;
-    document.getElementById('timelineNECBullet1').innerHTML = t.timelineNECBullet1;
-    document.getElementById('timelineNECBullet2').innerHTML = t.timelineNECBullet2;
-    document.getElementById('timelineNECBullet3').innerHTML = t.timelineNECBullet3;
-    
-    document.getElementById('timelineClaraTime').textContent = t.timelineClaraTime;
-    document.getElementById('timelineClaraRole').innerHTML = t.timelineClaraRole;
-    document.getElementById('timelineClaraLocation').textContent = t.timelineClaraLocation;
-    document.getElementById('timelineClaraBullet1').innerHTML = t.timelineClaraBullet1;
-    document.getElementById('timelineClaraBullet2').innerHTML = t.timelineClaraBullet2;
-    
-    document.getElementById('timelineEduTime').textContent = t.timelineEduTime;
-    document.getElementById('timelineEduDegree').textContent = t.timelineEduDegree;
-    document.getElementById('timelineEduSchool').textContent = t.timelineEduSchool;
-    
-    // Skills Headers
-    document.getElementById('skillCat1').textContent = t.skillCat1;
-    document.getElementById('skillCat2').textContent = t.skillCat2;
-    document.getElementById('skillCat3').textContent = t.skillCat3;
-    
-    // Refresh date formatting on the phone launcher widget
-    updateDateTime();
-    
-    // If a project is currently selected in the details panel, refresh its text translation
-    if (activeProjectName) {
-        showProjectDetails(activeProjectName);
-    }
+  if (!translations[lang]) return;
+  currentLang = lang;
+
+  const htmlLangMap = { zh: "zh-TW", en: "en", ja: "ja" };
+  document.documentElement.lang = htmlLangMap[lang];
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const isActive = btn.dataset.lang === lang;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+
+  const t = translations[lang];
+  const textBindings = [
+    "profileTitle",
+    "profileBio",
+    "launcherHint",
+    "overviewLabel",
+    "techLabel",
+    "stageHint",
+    "githubBtnText",
+  ];
+
+  textBindings.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && t[id]) el.textContent = t[id];
+  });
+
+  updateClock();
+  selectProject(activeProjectIndex, true);
 }
 
-// Bind language switcher buttons
-document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        const lang = btn.getAttribute('data-lang');
-        setLanguage(lang);
-    });
+document.querySelectorAll(".lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
 });
 
+// ============================================================
+// Native Dialogs + Light-Dismiss Fallback (Safari)
+// ============================================================
 
-// --- Resume Modal Toggle ---
-const resumeModal = document.getElementById('resumeModal');
-const avatarBtn = document.getElementById('avatarBtn');
-const resumeBtn = document.getElementById('resumeBtn');
-const closeModalBtn = document.getElementById('closeModalBtn');
-const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
-
-function openModal() {
-    resumeModal.classList.add('active');
-    document.body.style.overflow = 'hidden'; // Lock background scroll
+function attachClosedByFallback(dialog) {
+  if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const isInside =
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width;
+    if (!isInside) dialog.close();
+  });
 }
 
-function closeModal() {
-    resumeModal.classList.remove('active');
-    document.body.style.overflow = '';
-}
+const lightboxModal = document.getElementById("lightboxModal");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxCaption = document.getElementById("lightboxCaption");
+const closeLightboxBtn = document.getElementById("closeLightboxBtn");
 
-if (avatarBtn) avatarBtn.addEventListener('click', openModal);
-if (resumeBtn) resumeBtn.addEventListener('click', openModal);
-if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-if (closeModalFooterBtn) closeModalFooterBtn.addEventListener('click', closeModal);
-
-if (resumeModal) {
-    resumeModal.addEventListener('click', (e) => {
-        if (e.target === resumeModal) {
-            closeModal();
-        }
+if (lightboxModal) {
+  attachClosedByFallback(lightboxModal);
+  if (screenshotTrigger) {
+    screenshotTrigger.addEventListener("click", () => {
+      const project = projects[activeProjectIndex];
+      const shot = project.screenshots[activeShotIndex];
+      lightboxImg.src = shot.src;
+      lightboxImg.alt = `${project.name} — ${shot.label[currentLang]}`;
+      lightboxCaption.textContent = `${project.name} · ${shot.label[currentLang]}`;
+      lightboxModal.showModal();
     });
+  }
+  if (closeLightboxBtn) {
+    closeLightboxBtn.addEventListener("click", () => lightboxModal.close());
+  }
 }
 
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && resumeModal.classList.contains('active')) {
-        closeModal();
-    }
-});
+// ============================================================
+// Init
+// ============================================================
 
-
-// --- Portfolio Projects Database ---
-const projectsData = {
-    japanese: {
-        title: "日本語五十音",
-        repo: "JPracticePublic",
-        image: "app_screen/日本語五十音.png",
-        github: "https://github.com/encorex32268/JPracticePublic",
-        tech: ["Kotlin", "Jetpack Compose", "Coroutines", "Clean Architecture", "MVVM", "Room"]
-    },
-    pizza: {
-        title: "LazyPizza",
-        repo: "LazyPizza",
-        image: "app_screen/LazyPizza.png",
-        github: "https://github.com/encorex32268/LazyPizza",
-        tech: ["Kotlin", "Jetpack Compose", "Coroutines", "Room Database", "StateFlow", "MVVM"]
-    },
-    qrcraft: {
-        title: "QRCraft",
-        repo: "QRCraft",
-        image: "app_screen/QRCraft.png",
-        github: "https://github.com/encorex32268/QRCraft",
-        tech: ["Kotlin", "Jetpack Compose", "Google ML Kit", "CameraX", "MVI Architecture", "Coroutines & Flow"]
-    },
-    vibeplayer: {
-        title: "VibePlayer",
-        repo: "VibePlayer",
-        image: "app_screen/VibePlayer.png",
-        github: "https://github.com/encorex32268/VibePlayer",
-        tech: ["Kotlin", "Jetpack Compose", "Media3 ExoPlayer", "Coroutines", "Room", "Service Binding"]
-    },
-    moneymanager: {
-        title: "MoneyManager",
-        repo: "MoneyManagerKMP",
-        image: "app_screen/MoneyManager.png",
-        github: "https://github.com/encorex32268/MoneyManagerKMP",
-        tech: ["Kotlin", "Kotlin Multiplatform (KMP)", "Compose Multiplatform", "SQLDelight", "Ktor Client", "MVI StateFlow"]
-    },
-    smartstep: {
-        title: "SmartStep",
-        repo: "SmartStep",
-        image: null,
-        icon: "app_icons/SmartStep.webp",
-        github: "https://github.com/encorex32268/SmartStep",
-        tech: ["Kotlin", "Jetpack Compose", "Gemini AI", "Clean Architecture", "MVI", "Room", "Koin", "Foreground Service", "WorkManager"],
-        desc: {
-            zh: "結合 Google Gemini AI 健走教練的現代化 Android 計步應用程式。具備即時步數追蹤、前台服務 (Foreground Service) 背景監控、每週數據分析圖表，採用 Clean Architecture (MVI 架構、Jetpack Compose、Room、Koin)。",
-            en: "A modern Android pedometer app featuring Google Gemini AI coaching, real-time step tracking with Foreground Service, weekly analytics, and Clean Architecture (MVI, Jetpack Compose, Room, Koin).",
-            ja: "Google Gemini AIウォーキングコーチを統合したモダンなAndroid歩数計アプリです。リアルタイムの歩数計測、フォアグラウンドサービスによるバックグラウンド監視、週間分析レポートを提供し、Clean Architecture（MVI、Jetpack Compose、Room、Koin）を採用しています。"
-        }
-    },
-    koalacha: {
-        title: "Koalacha (Gongcha)",
-        repo: "Koalacha-Gongcha",
-        image: "app_screen/Koalacha_Gongcha.png",
-        icon: "app_icons/Koalacha_Gongcha.webp",
-        github: "https://github.com/encorex32268/Koalacha-Gongcha",
-        tech: ["Kotlin", "Jetpack Compose", "MVI Architecture", "Clean Architecture", "Firebase (Auth & Firestore)", "Room (Offline-First)", "Koin", "Shared Element Transitions", "Credential Manager"]
-    }
-};
-
-let activeProjectName = null;
-
-// Selectors
-const detailsPlaceholder = document.getElementById('detailsPlaceholder');
-const detailsContent = document.getElementById('detailsContent');
-const detailsSection = document.getElementById('detailsSection');
-
-// Add launcher grid click handlers
-document.querySelectorAll('.launcher-app-item').forEach(item => {
-    item.addEventListener('click', () => {
-        const appName = item.getAttribute('data-app');
-        
-        // Show project screenshot and GitHub source below
-        showProjectDetails(appName);
-    });
-});
-
-function showProjectDetails(appName) {
-    const data = projectsData[appName];
-    if (!data) return;
-    
-    activeProjectName = appName;
-    
-    // Highlight clicked launcher icon
-    document.querySelectorAll('.launcher-app-item').forEach(el => {
-        if (el.getAttribute('data-app') === appName) {
-            el.classList.add('active');
-        } else {
-            el.classList.remove('active');
-        }
-    });
-    
-    // Hide placeholder
-    if (detailsPlaceholder) {
-        detailsPlaceholder.classList.add('hidden');
-        detailsPlaceholder.style.display = 'none';
-    }
-    
-    // Show content container
-    if (detailsContent) {
-        detailsContent.classList.remove('hidden');
-        detailsContent.style.display = 'block';
-    }
-    
-    // Fetch translation strings
-    const currentT = translations[currentLang] || translations['zh'];
-    
-    // Description text with multiple fallbacks
-    const descText = (currentT && currentT[appName + 'Desc']) || 
-                     (data.desc && data.desc[currentLang]) || 
-                     (data.desc && data.desc['zh']) || 
-                     (translations['zh'] && translations['zh'][appName + 'Desc']) || 
-                     "";
-    
-    // Generate technology tags
-    const techTagsHtml = data.tech.map(t => `<span class="tech-tag">${t}</span>`).join('');
-    
-    // Build screenshot or placeholder preview HTML
-    let previewHtml;
-    if (data.image) {
-        previewHtml = `
-            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:5px;">${currentT.screenshotTitle}</div>
-            <img src="${data.image}" alt="${data.title} ${currentT.screenshotTitle}" class="details-screenshot-img" onerror="this.outerHTML='<div class=\\'screenshot-placeholder-card\\'><div class=\\'placeholder-icon-wrap\\'><img src=\\'${data.icon || 'app_icons/SmartStep.webp'}\\' class=\\'placeholder-icon-img\\'></div><div class=\\'placeholder-title\\'>${currentT.screenComingSoonTitle}</div><div class=\\'placeholder-subtitle\\'>${currentT.screenComingSoonDesc}</div></div>'">
-        `;
-    } else {
-        previewHtml = `
-            <div style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:5px;">${currentT.screenshotTitle}</div>
-            <div class="screenshot-placeholder-card">
-                <div class="placeholder-icon-wrap">
-                    <img src="${data.icon || 'app_icons/SmartStep.webp'}" alt="${data.title}" class="placeholder-icon-img">
-                </div>
-                <div class="placeholder-title">${currentT.screenComingSoonTitle}</div>
-                <div class="placeholder-subtitle">${currentT.screenComingSoonDesc}</div>
-            </div>
-        `;
-    }
-    
-    // Build and inject Details HTML (restoring project description and tech tags)
-    detailsContent.innerHTML = `
-        <div class="details-header">
-            <div>
-                <h3 class="details-app-title">${data.title}</h3>
-                <span class="details-repo-name">${data.repo}</span>
-            </div>
-            <a href="${data.github}" target="_blank" class="btn btn-primary" id="detailsViewSourceBtn">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.137 20.162 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
-                </svg>
-                ${currentT.viewSourceText}
-            </a>
-        </div>
-        
-        <div class="details-grid">
-            <div class="details-info">
-                <div>
-                    <h4 class="details-subtitle">${currentT.overviewTitle}</h4>
-                    <p class="details-desc">${descText}</p>
-                </div>
-                
-                <div>
-                    <h4 class="details-subtitle">${currentT.techTitle}</h4>
-                    <div class="tech-tags">
-                        ${techTagsHtml}
-                    </div>
-                </div>
-            </div>
-            
-            <div class="details-preview-card" style="background: none; border: none; padding: 0;">
-                <div style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px; width: 100%;">
-                    ${previewHtml}
-                </div>
-            </div>
-        </div>
-    `;
-    
-    // Smooth scroll down to details section
-    if (detailsSection) {
-        detailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-}
-
-// Initial setup
-updateDateTime();
-setInterval(updateDateTime, 30000);
-const initialLang = document.querySelector('.lang-btn.active')?.getAttribute('data-lang') || 'zh';
-setLanguage(initialLang);
+renderAppGrid();
+setLanguage(currentLang);
+setInterval(updateClock, 30000);
