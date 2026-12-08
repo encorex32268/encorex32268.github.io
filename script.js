@@ -36,6 +36,64 @@ const translations = {
 
 const projects = [
   {
+    id: "triply",
+    name: "Triply",
+    shortName: "Triply",
+    icon: "app_icons/Triply.png",
+    github: "https://github.com/encorex32268/Triply",
+    platform: {
+      zh: "Android · iOS (KMP)",
+      en: "Android · iOS (KMP)",
+      ja: "Android · iOS (KMP)",
+    },
+    tagline: {
+      zh: "AI 與手動規劃的跨平台旅遊行程 App",
+      en: "Cross-platform AI & manual trip planner",
+      ja: "AI＆手動対応のクロスプラットフォーム旅行計画",
+    },
+    highlight: {
+      zh: "Multi-Module KMP · AI 行程規劃",
+      en: "Multi-Module KMP · AI Trip Planner",
+      ja: "マルチモジュール KMP · AI 旅行計画",
+    },
+    tech: [
+      "Kotlin Multiplatform",
+      "Compose Multiplatform",
+      "Multi-Module",
+      "Clean Architecture",
+      "MVI",
+      "Ktor",
+      "Koin",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/Triply_1.jpg",
+        label: { zh: "歡迎頁", en: "Intro", ja: "イントロ" },
+      },
+      {
+        src: "app_screen/Triply_2.png",
+        label: { zh: "行程列表", en: "Trip List", ja: "旅行一覧" },
+      },
+      {
+        src: "app_screen/Triply_3.png",
+        label: { zh: "建立模式", en: "Create Mode", ja: "作成モード" },
+      },
+      {
+        src: "app_screen/Triply_4.png",
+        label: { zh: "AI 行程規劃", en: "AI Planner", ja: "AI プランナー" },
+      },
+      {
+        src: "app_screen/Triply_5.png",
+        label: { zh: "手動規劃", en: "Manual Planner", ja: "手動プランナー" },
+      },
+    ],
+    desc: {
+      zh: "採用 Multi-Module Kotlin Multiplatform 與 Compose Multiplatform 打造的 Android / iOS 跨平台旅遊行程規劃 App。支援 AI 智慧規劃與手動排程，結合 Clean Architecture、MVI、Ktor Client、Koin 與 Gradle Convention Plugins，並串接 Spring Boot 後端 API。",
+      en: "A cross-platform trip-planning app for Android and iOS with AI and manual itinerary planning, built with Multi-Module Kotlin Multiplatform (KMP), Compose Multiplatform, Clean Architecture, MVI, Ktor Client, Koin, and Gradle Convention Plugins.",
+      ja: "Multi-Module Kotlin Multiplatform と Compose Multiplatform で構築した Android / iOS 対応の旅行計画アプリ。AI 提案と手動プランニングの両方に対応し、Clean Architecture、MVI、Ktor、Koin、Gradle Convention Plugins を採用しています。",
+    },
+  },
+  {
     id: "localvault",
     name: "LocalVault",
     shortName: "LocalVault",
