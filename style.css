@@ -910,6 +910,10 @@ img {
   transform: scale(0.97);
 }
 
+.details-links .github-btn.hidden + .playstore-btn {
+  position: static;
+}
+
 .site-footer {
   text-align: center;
   font-size: 0.76rem;

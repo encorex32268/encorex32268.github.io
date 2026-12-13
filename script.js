@@ -465,7 +465,6 @@ const projects = [
     name: "日本語五十音",
     shortName: "日本語五十音",
     icon: "app_icons/日本語五十音.png",
-    github: "https://github.com/encorex32268/JPracticePublic",
     playStore: "https://play.google.com/store/apps/details?id=chen.example.lee.jppractice",
     platform: {
       zh: "Android App",
@@ -485,19 +484,19 @@ const projects = [
     tech: ["Kotlin", "Jetpack Compose", "Coroutines", "Clean Architecture", "MVVM", "Room"],
     screenshots: [
       {
-        src: "app_screen/JPractice_1.webp",
+        src: "app_screen/JPractice_1.webp?v=2",
         label: { zh: "五十音表", en: "Kana Chart", ja: "五十音表" },
       },
       {
-        src: "app_screen/JPractice_2.webp",
+        src: "app_screen/JPractice_2.webp?v=2",
         label: { zh: "練習設定", en: "Quiz Setup", ja: "練習設定" },
       },
       {
-        src: "app_screen/JPractice_3.webp",
+        src: "app_screen/JPractice_3.webp?v=2",
         label: { zh: "測驗練習", en: "Quiz", ja: "クイズ" },
       },
       {
-        src: "app_screen/JPractice_4.webp",
+        src: "app_screen/JPractice_4.webp?v=2",
         label: { zh: "單字庫", en: "Vocabulary", ja: "単語帳" },
       },
     ],
@@ -715,7 +714,15 @@ function selectProject(index, keepShotIndex = false) {
   showcasePlatform.textContent = project.platform[currentLang];
   showcaseTagline.textContent = project.tagline[currentLang];
   showcaseTitle.textContent = project.name;
-  showcaseGithub.href = project.github;
+  if (showcaseGithub) {
+    if (project.github) {
+      showcaseGithub.href = project.github;
+      showcaseGithub.classList.remove("hidden");
+    } else {
+      showcaseGithub.removeAttribute("href");
+      showcaseGithub.classList.add("hidden");
+    }
+  }
   pagerCount.textContent = `${activeProjectIndex + 1} / ${total}`;
 
   showcaseTech.innerHTML = project.tech
