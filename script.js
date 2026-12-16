@@ -36,6 +36,69 @@ const translations = {
 
 const projects = [
   {
+    id: "kardo",
+    name: "Kardo",
+    shortName: "Kardo",
+    icon: "app_icons/Kardo.png",
+    github: "https://github.com/encorex32268/Kardo",
+    platform: {
+      zh: "Android App",
+      en: "Android App",
+      ja: "Android アプリ",
+    },
+    tagline: {
+      zh: "桌面小工具一秒切換載具與會員條碼",
+      en: "Home screen widget for e-invoice & membership barcodes",
+      ja: "ホーム画面ウィジェットでバーコードを瞬時に切替",
+    },
+    highlight: {
+      zh: "Jetpack Glance · 離線優先",
+      en: "Jetpack Glance · Offline-First",
+      ja: "Jetpack Glance · オフライン対応",
+    },
+    tech: [
+      "Jetpack Compose",
+      "Jetpack Glance",
+      "Multi-Module",
+      "Clean Architecture",
+      "MVI",
+      "Room",
+      "Koin",
+      "ZXing",
+    ],
+    screenshots: [
+      {
+        src: "app_screen/Kardo_1.png",
+        label: { zh: "小工具預覽", en: "Widget Preview", ja: "ウィジェットプレビュー" },
+      },
+      {
+        src: "app_screen/Kardo_2.png",
+        label: { zh: "條碼清單", en: "Barcode List", ja: "バーコード一覧" },
+      },
+      {
+        src: "app_screen/Kardo_3.png",
+        label: { zh: "新增條碼", en: "Add Barcode", ja: "新規作成" },
+      },
+      {
+        src: "app_screen/Kardo_4.png",
+        label: { zh: "載具識別", en: "Auto Carrier", ja: "自動判定" },
+      },
+      {
+        src: "app_screen/Kardo_5.png",
+        label: { zh: "高亮掃描", en: "Scan Preview", ja: "スキャン画面" },
+      },
+      {
+        src: "app_screen/Kardo_6.png",
+        label: { zh: "桌面小工具", en: "Home Widget", ja: "ホームウィジェット" },
+      },
+    ],
+    desc: {
+      zh: "專注於台灣電子發票載具（Code 39）與會員條碼（Code 128）的離線優先 Android App。採用 Tactile Neo-Pop 設計系統與 Jetpack Glance 桌面小工具，免開 App 即可在桌面一秒切換通路並點擊高亮掃描；底層以 Multi-Module Clean Architecture、MVI、Room、DataStore、Koin 與 ZXing 打造。",
+      en: "An offline-first Android app and Jetpack Glance home screen widget for switching Taiwan e-invoice carrier (Code 39) and membership barcodes (Code 128) right from the home screen. Features a Tactile Neo-Pop design system, automatic format detection, and high-brightness scan preview, built with Multi-Module Clean Architecture, MVI, Room, DataStore, Koin, and ZXing.",
+      ja: "台湾の電子発票キャリア（Code 39）と会員バーコード（Code 128）に特化したオフラインファーストの Android アプリ。Tactile Neo-Pop デザインと Jetpack Glance ホーム画面ウィジェットにより、アプリを開かずにワンタップでバーコードを切替・高輝度表示可能。Multi-Module Clean Architecture、MVI、Room、DataStore、Koin、ZXing で構築しています。",
+    },
+  },
+  {
     id: "triply",
     name: "Triply",
     shortName: "Triply",
