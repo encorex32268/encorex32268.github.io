@@ -40,7 +40,7 @@ const projects = [
     name: "Kardo",
     shortName: "Kardo",
     icon: "app_icons/Kardo.png",
-    github: "https://github.com/encorex32268/Kardo",
+    github: "https://github.com/encorex32268/Kardo-public",
     platform: {
       zh: "Android App",
       en: "Android App",
