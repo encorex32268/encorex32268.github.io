@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kardo 隱私權政策｜Privacy Policy</title>
+  <meta name="description" content="Kardo (com.lihan.kardo) 隱私權政策與個人資料保護說明。離線優先、本地儲存、無帳號登入、無廣告追蹤。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Outfit:wght@500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Kardo Privacy Policy — Tactile Neo-Pop Design System
+       ========================================================================== */
+    :root {
+      /* Neutrals & Surfaces (Light Mode Default) */
+      --bg-page: #F6F0DF;
+      --surface-canvas: #FFFDF7;
+      --surface-elevated: #FFFFFF;
+      --surface-muted: #F4F4F5;
+      --ink: #18181B;
+      --border-color: #18181B;
+      --shadow-color: #18181B;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --text-muted: #A1A1AA;
+      --text-on-candy: #18181B;
+
+      /* Candy Accents (High-Contrast Pastels — always paired with #18181B text) */
+      --candy-yellow: #FFD43B;
+      --candy-peach: #FDBA74;
+      --candy-coral: #FDA4AF;
+      --candy-pink: #F9A8D4;
+      --candy-lilac: #D8B4FE;
+      --candy-sky: #93C5FD;
+      --candy-aqua: #67E8F9;
+      --candy-mint: #6EE7B7;
+      --candy-lime: #BEF264;
+      --candy-cloud: #E2E8F0;
+
+      /* Soft Tints */
+      --tint-yellow: #FEF9C3;
+      --tint-mint: #D1FAE5;
+      --tint-sky: #DBEAFE;
+
+      /* Typography */
+      --font-sans: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Hard Shadows (Zero Blur) */
+      --shadow-xs: 2px 2px 0 var(--shadow-color);
+      --shadow-sm: 3px 3px 0 var(--shadow-color);
+      --shadow-md: 4px 4px 0 var(--shadow-color);
+      --shadow-lg: 6px 6px 0 var(--shadow-color);
+
+      /* Radii */
+      --radius-xs: 8px;
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+
+      /* Motion */
+      --duration-fast: 0.1s;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-page: #141316;
+        --surface-canvas: #1C1B20;
+        --surface-elevated: #242329;
+        --surface-muted: #2A2930;
+        --ink: #FAF7F0;
+        --border-color: #FAF7F0;
+        --shadow-color: #000000;
+        --text-primary: #FAF7F0;
+        --text-secondary: #B4B4BC;
+        --text-muted: #71717A;
+        --tint-yellow: #2E2918;
+        --tint-mint: #162922;
+        --tint-sky: #172333;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-page: #141316;
+      --surface-canvas: #1C1B20;
+      --surface-elevated: #242329;
+      --surface-muted: #2A2930;
+      --ink: #FAF7F0;
+      --border-color: #FAF7F0;
+      --shadow-color: #000000;
+      --text-primary: #FAF7F0;
+      --text-secondary: #B4B4BC;
+      --text-muted: #71717A;
+      --tint-yellow: #2E2918;
+      --tint-mint: #162922;
+      --tint-sky: #172333;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Language switching */
+    html[lang="zh-Hant"] [data-lang="en"] {
+      display: none !important;
+    }
+
+    html[lang="en"] [data-lang="zh"] {
+      display: none !important;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-pkg {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Tactile Buttons & Pills */
+    .tp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.1;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-color);
+      background-color: var(--surface-elevated);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      user-select: none;
+      text-decoration: none;
+      transition: transform var(--duration-fast) ease,
+                  box-shadow var(--duration-fast) ease,
+                  background-color var(--duration-fast) ease;
+    }
+
+    .tp-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tp-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .tp-btn:focus-visible {
+      outline: 3px solid var(--candy-sky);
+      outline-offset: 2px;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-elevated);
+      box-shadow: var(--shadow-xs);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--candy-yellow);
+      color: var(--text-on-candy);
+      box-shadow: inset 0 0 0 1.5px #18181B;
+    }
+
+    .lang-btn:focus-visible {
+      outline: 2px solid var(--candy-sky);
+      outline-offset: 1px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background-color: var(--surface-canvas);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background-color: var(--candy-yellow);
+      color: var(--text-on-candy);
+      border: 1.5px solid #18181B;
+      border-radius: var(--radius-pill);
+      box-shadow: 2px 2px 0 #18181B;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4.5vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 64ch;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border-color);
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--surface-elevated);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-xs);
+      padding: 4px 10px;
+      color: var(--text-primary);
+    }
+
+    /* Quick Summary Grid */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-card {
+      border: 2px solid #18181B;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      color: var(--text-on-candy);
+    }
+
+    .summary-card--mint { background-color: var(--candy-mint); }
+    .summary-card--sky { background-color: var(--candy-sky); }
+    .summary-card--lilac { background-color: var(--candy-lilac); }
+    .summary-card--peach { background-color: var(--candy-peach); }
+
+    .summary-card-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .summary-card-title {
+      font-size: 16px;
+      font-weight: 900;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+
+    .summary-card-desc {
+      font-size: 13px;
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Policy Section Cards */
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .policy-card {
+      background-color: var(--surface-canvas);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 22px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-xs);
+      border: 2px solid #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-on-candy);
+      background-color: var(--candy-yellow);
+      flex-shrink: 0;
+    }
+
+    .section-num--mint { background-color: var(--candy-mint); }
+    .section-num--sky { background-color: var(--candy-sky); }
+    .section-num--lilac { background-color: var(--candy-lilac); }
+    .section-num--peach { background-color: var(--candy-peach); }
+    .section-num--coral { background-color: var(--candy-coral); }
+    .section-num--pink { background-color: var(--candy-pink); }
+    .section-num--aqua { background-color: var(--candy-aqua); }
+    .section-num--lime { background-color: var(--candy-lime); }
+
+    .policy-card h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .policy-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--text-primary);
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .policy-card li {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background-color: var(--surface-muted);
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+
+    .callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--tint-yellow);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .callout--mint {
+      background-color: var(--tint-mint);
+    }
+
+    .callout--sky {
+      background-color: var(--tint-sky);
+    }
+
+    /* Data Storage Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: var(--surface-elevated);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border-color);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      background-color: var(--surface-muted);
+      font-weight: 800;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+
+    /* Links */
+    a.ext-link {
+      color: var(--text-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--candy-yellow);
+    }
+
+    a.ext-link:hover {
+      background-color: var(--candy-yellow);
+      color: var(--text-on-candy);
+      text-decoration-color: #18181B;
+    }
+
+    /* Contact Actions */
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tp-btn--yellow {
+      background-color: var(--candy-yellow);
+      color: var(--text-on-candy);
+      border-color: #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+    }
+
+    .tp-btn--yellow:hover {
+      box-shadow: 3px 3px 0 #18181B;
+    }
+
+    .tp-btn--yellow:active {
+      box-shadow: none;
+    }
+
+    .tp-btn--sky {
+      background-color: var(--candy-sky);
+      color: var(--text-on-candy);
+      border-color: #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+    }
+
+    .tp-btn--sky:hover {
+      box-shadow: 3px 3px 0 #18181B;
+    }
+
+    .tp-btn--sky:active {
+      box-shadow: none;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    footer .mono {
+      font-family: var(--font-mono);
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 20px 18px;
+      }
+      .policy-card {
+        padding: 18px 16px;
+      }
+      .meta-row {
+        font-size: 11px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #18181B !important;
+      }
+      .controls {
+        display: none !important;
+      }
+      .hero, .policy-card, .summary-card, .app-icon, .section-num, .hero-pill {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .hero, .policy-card {
+        border-color: #18181B !important;
+        background: #FFFFFF !important;
+      }
+      .summary-card {
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header / Controls -->
+    <header class="topbar">
+      <a class="brand-link" href="#top" aria-label="Kardo Privacy Policy">
+        <span class="app-icon" aria-hidden="true">
+          <!-- Kardo app icon master (Tactile Neo-Pop). Glyph: Lucide "scan-barcode" (ISC License). -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 108 108">
+            <rect width="108" height="108" fill="#FFD43B"/>
+            <rect x="32" y="32" width="46" height="46" rx="10" fill="#18181B"/>
+            <rect x="29" y="29" width="46" height="46" rx="10" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+            <g transform="translate(35.2 35.2) scale(1.4)" fill="none" stroke="#18181B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <path d="M8 7v10"/>
+              <path d="M12 7v10"/>
+              <path d="M17 7v10"/>
+            </g>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Kardo</span>
+          <span class="brand-pkg">com.lihan.kardo</span>
+        </span>
+      </a>
+
+      <div class="controls">
+        <div class="lang-group" role="group" aria-label="Language / 語言選擇">
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">繁體中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+        <button type="button" class="tp-btn" id="themeToggle" aria-label="Switch color theme" aria-pressed="false">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span data-lang="zh" id="themeLabelZh">深色</span>
+          <span data-lang="en" id="themeLabelEn">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ==================== TRADITIONAL CHINESE ==================== -->
+      <div data-lang="zh">
+        <section class="hero">
+          <span class="hero-pill">KARDO · 隱私權政策</span>
+          <h1>隱私權政策</h1>
+          <p class="hero-subtitle">
+            Kardo 是一款離線優先的 Android 發票載具與會員條碼管理應用程式。我們尊重並保護您的隱私，所有條碼內容僅儲存於您的裝置本地，開發者不會蒐集、上傳或出售您的個人資料。
+          </p>
+          <div class="meta-row">
+            <span class="meta-chip">應用程式：Kardo (com.lihan.kardo)</span>
+            <span class="meta-chip">生效日期：2026 年 12 月 19 日</span>
+            <span class="meta-chip">開發者：LiHan</span>
+          </div>
+        </section>
+
+        <section class="summary-grid" aria-label="隱私摘要">
+          <div class="summary-card summary-card--mint">
+            <div class="summary-card-label">Local Only</div>
+            <h2 class="summary-card-title">離線本地儲存</h2>
+            <p class="summary-card-desc">所有發票載具與會員條碼均儲存於裝置內建資料庫，無開發者遠端伺服器。</p>
+          </div>
+          <div class="summary-card summary-card--sky">
+            <div class="summary-card-label">No Account</div>
+            <h2 class="summary-card-title">免註冊、無帳號登入</h2>
+            <p class="summary-card-desc">無須提供姓名、電子郵件、電話或建立帳號即可完整使用核心功能。</p>
+          </div>
+          <div class="summary-card summary-card--lilac">
+            <div class="summary-card-label">No Trackers</div>
+            <h2 class="summary-card-title">無廣告、無追蹤 SDK</h2>
+            <p class="summary-card-desc">未整合任何第三方廣告、數據分析或當機回報追蹤工具，也不使用 Cookie。</p>
+          </div>
+          <div class="summary-card summary-card--peach">
+            <div class="summary-card-label">Play Billing</div>
+            <h2 class="summary-card-title">Google Play 安全交易</h2>
+            <p class="summary-card-desc">選用的贊助解鎖完全透過 Google Play 帳單系統處理，本 App 不接觸付款資訊。</p>
+          </div>
+        </section>
+
+        <div class="policy-list">
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num">1</span>
+              <h2>我們不蒐集的資料</h2>
+            </div>
+            <p>
+              Kardo 採用離線優先（Offline-first）架構設計，開發者未架設任何用於儲存使用者資料的後端伺服器。我們<strong>不會</strong>蒐集、傳輸、儲存於遠端、出售或與任何第三方分享以下資訊：
+            </p>
+            <ul>
+              <li>您的條碼內容（包括台灣電子發票手機條碼載具與各類會員卡條碼）及自訂名稱。</li>
+              <li>個人身分識別資訊（如姓名、電子郵件地址、電話號碼、通訊錄或帳號資訊）。</li>
+              <li>裝置位置資訊、精確或概略地理座標。</li>
+              <li>應用程式使用行為分析、瀏覽紀錄、廣告識別碼（AAID）或當機日誌。</li>
+            </ul>
+            <p class="callout callout--mint">
+              Kardo 未嵌入任何第三方廣告聯播網 SDK、分析 SDK（例如 Firebase Analytics、Crashlytics）或追蹤用 Cookie。
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--mint">2</span>
+              <h2>裝置本地儲存的資料</h2>
+            </div>
+            <p>為提供條碼顯示與桌面小工具即時切換功能，Kardo 僅在您的裝置內部儲存下列資料：</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>儲存技術</th>
+                    <th>儲存內容</th>
+                    <th>用途</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="inline-code">Room (SQLite)</span></td>
+                    <td>條碼名稱、條碼字串、圖示樣式、色票、排序順序與小工具顯示選取狀態。</td>
+                    <td>於 App 與桌面小工具離線顯示您建立的載具與會員條碼。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-code">DataStore Preferences</span></td>
+                    <td>深淺色主題模式、風格主題包、小工具頂部膠囊顯示開關與自訂文字、提示卡關閉狀態，以及本機快取的贊助解鎖狀態（<span class="inline-code">is_supporter</span>）。</td>
+                    <td>記住您的介面偏好設定並於離線時維持已解鎖的外觀選項。</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-code">ZXing Core</span> 本機運算</td>
+                    <td>即時於裝置記憶體／小工具中產生與快取的條碼影像（Bitmap）。</td>
+                    <td>於 <span class="inline-code">KardoWidget</span> 桌面小工具與 App 畫面呈現可供掃描的條碼。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--sky">3</span>
+              <h2>Android 系統自動備份</h2>
+            </div>
+            <p>
+              Kardo 已啟用 Android 系統標準備份設定（<span class="inline-code">android:allowBackup="true"</span>）。依據您手機的系統設定，Android 作業系統可能會將 Kardo 的本地資料備份至您<strong>個人的 Google 帳號雲端備份空間</strong>，或於換機時透過裝置對裝置傳輸協助還原。
+            </p>
+            <p>
+              此備份機制完全由 Android 作業系統與 Google 帳號管理，開發者無法存取您的備份內容。您隨時可以前往裝置的「設定 → Google → 備份」（路徑可能因廠牌與 Android 版本略有不同）管理或停用應用程式備份。
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--peach">4</span>
+              <h2>應用程式內購買與 Google Play 帳單</h2>
+            </div>
+            <p>
+              Kardo 的核心條碼管理與桌面小工具功能皆可免費使用，並提供選用的一次性「贊助解鎖（Supporter Unlock）」應用程式內購買項目，以解鎖額外外觀主題與自訂小工具頂部標題功能。
+            </p>
+            <ul>
+              <li>所有購買交易皆由 <strong>Google Play 帳單系統（Google Play Billing）</strong> 直接處理，並受 Google 服務條款與隱私權政策規範。</li>
+              <li>Kardo <strong>不會</strong>接觸、接收或儲存您的信用卡號、銀行帳戶、帳單地址或其他財務資訊。</li>
+              <li>應用程式僅於裝置端向 Google Play 查詢並驗證該帳號是否擁有贊助解鎖項目（用於啟用與「恢復購買」），並在本地 DataStore 中儲存布林值快取旗標（<span class="inline-code">is_supporter</span>）。</li>
+            </ul>
+            <p class="callout callout--sky">
+              若需瞭解 Google 如何處理交易與帳務資料，請參閱
+              <a class="ext-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--lilac">5</span>
+              <h2>裝置權限與系統互動</h2>
+            </div>
+            <p>
+              Kardo 遵循最小權限原則，<strong>不會</strong>要求任何敏感的執行階段（Runtime）權限：
+            </p>
+            <ul>
+              <li>不使用相機、麥克風、定位（GPS）、聯絡人、電話、簡訊或外部儲存空間讀取／寫入權限。</li>
+              <li>在「高亮掃描預覽頁（<span class="inline-code">BarcodePreviewScreen</span>）」中，應用程式僅會暫時調整<strong>本 App 視窗本身</strong>的螢幕亮度以利結帳掃描器讀取，並於暫停或離開頁面時自動恢復原本亮度；此操作不需要請求系統設定修改權限。</li>
+              <li>桌面小工具透過自訂 Deep Link（<span class="inline-code">kardo://</span>）開啟 App 內的對應條碼預覽或清單頁面，不會傳遞資料至外部網站。</li>
+            </ul>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--coral">6</span>
+              <h2>資料保存與刪除方式</h2>
+            </div>
+            <p>由於所有資料皆僅存於您的裝置本地，您擁有完全的資料掌控權，可隨時透過以下方式刪除資料：</p>
+            <ul>
+              <li><strong>單筆刪除：</strong>在 Kardo App 內進入任一條碼編輯頁，點擊「刪除」並確認，該筆條碼將立即從本地資料庫與桌面小工具移除。</li>
+              <li><strong>清除全部資料：</strong>前往 Android「設定 → 應用程式 → Kardo → 儲存空間 → 清除資料」。</li>
+              <li><strong>解除安裝：</strong>直接從裝置解除安裝 Kardo，所有儲存於裝置本地的條碼與設定資料將一併永久刪除。</li>
+            </ul>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--aqua">7</span>
+              <h2>兒童隱私權</h2>
+            </div>
+            <p>
+              Kardo 不會向任何年齡層的使用者蒐集個人資料，因此亦不會刻意蒐集 13 歲以下兒童（或您所在地區法律規定之相關年齡以下兒童）的任何個人識別資訊。
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--lime">8</span>
+              <h2>隱私權政策變更</h2>
+            </div>
+            <p>
+              若未來因應用程式功能調整或法令需求而修訂本隱私權政策，更新後的內容將直接發布於本頁面，並於上方同步更新「生效日期」。建議您不定期查閱以瞭解最新資訊。
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--pink">9</span>
+              <h2>聯絡我們</h2>
+            </div>
+            <p>若您對本隱私權政策或 Kardo 的資料處理方式有任何疑問、建議或意見，歡迎透過以下方式聯繫開發者：</p>
+            <ul>
+              <li>開發者：<strong>LiHanChen</strong></li>
+              <li>電子郵件：<a class="ext-link" href="mailto:encorex32268@gmail.com">encorex32268@gmail.com</a></li>
+            </ul>
+            <div class="contact-actions">
+              <a class="tp-btn tp-btn--yellow" href="mailto:encorex32268@gmail.com">寄送電子郵件</a>
+              <a class="tp-btn tp-btn--sky" href="https://github.com/encorex32268/Kardo" target="_blank" rel="noopener noreferrer">前往 GitHub 專案</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ==================== ENGLISH ==================== -->
+      <div data-lang="en">
+        <section class="hero">
+          <span class="hero-pill">KARDO · PRIVACY POLICY</span>
+          <h1>Privacy Policy</h1>
+          <p class="hero-subtitle">
+            Kardo is an offline-first Android app for storing and displaying Taiwan e-invoice mobile carriers and membership barcodes. Your privacy matters to us: all barcode data stays strictly on your device, and we do not collect, upload, or sell your personal information.
+          </p>
+          <div class="meta-row">
+            <span class="meta-chip">App: Kardo (com.lihan.kardo)</span>
+            <span class="meta-chip">Effective Date: December 19, 2026</span>
+            <span class="meta-chip">Developer: LiHan</span>
+          </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Privacy summary">
+          <div class="summary-card summary-card--mint">
+            <div class="summary-card-label">Local Only</div>
+            <h2 class="summary-card-title">Offline On-Device Storage</h2>
+            <p class="summary-card-desc">All barcodes are stored only in your device's local database, with no developer-run backend servers.</p>
+          </div>
+          <div class="summary-card summary-card--sky">
+            <div class="summary-card-label">No Account</div>
+            <h2 class="summary-card-title">No Sign-Up or Login</h2>
+            <p class="summary-card-desc">No name, email address, phone number, or account registration is required to use Kardo.</p>
+          </div>
+          <div class="summary-card summary-card--lilac">
+            <div class="summary-card-label">No Trackers</div>
+            <h2 class="summary-card-title">No Ads or Tracking SDKs</h2>
+            <p class="summary-card-desc">Zero third-party ad networks, analytics SDKs, crash reporters, or tracking cookies.</p>
+          </div>
+          <div class="summary-card summary-card--peach">
+            <div class="summary-card-label">Play Billing</div>
+            <h2 class="summary-card-title">Google Play Billing</h2>
+            <p class="summary-card-desc">The optional Supporter unlock is processed solely by Google Play. Kardo never sees your payment details.</p>
+          </div>
+        </section>
+
+        <div class="policy-list">
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num">1</span>
+              <h2>Information We Do Not Collect</h2>
+            </div>
+            <p>
+              Kardo is built with an offline-first architecture and operates no developer-controlled backend servers for user data. We do <strong>not</strong> collect, transmit, store remotely, sell, or share:
+            </p>
+            <ul>
+              <li>Your barcode contents (including Taiwan e-invoice mobile carrier codes and membership barcodes) or custom labels.</li>
+              <li>Personal identifiers such as your name, email address, phone number, contacts, or account credentials.</li>
+              <li>Precise or approximate location data.</li>
+              <li>Usage analytics, browsing behavior, advertising IDs (AAID), or crash logs.</li>
+            </ul>
+            <p class="callout callout--mint">
+              Kardo does not integrate any third-party advertising SDKs, analytics SDKs (such as Firebase Analytics or Crashlytics), or tracking cookies.
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--mint">2</span>
+              <h2>Local On-Device Data Storage</h2>
+            </div>
+            <p>To display your barcodes and power the home screen widget, Kardo stores only the following data locally on your device:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Storage</th>
+                    <th>Data Stored</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="inline-code">Room (SQLite)</span></td>
+                    <td>Barcode titles, barcode strings, selected icon, color tone, display order, and widget selection state.</td>
+                    <td>Offline display and quick switching inside the app and home screen widget.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-code">DataStore Preferences</span></td>
+                    <td>Theme mode, theme pack, widget top pill visibility and custom text, preview hint dismissal state, and a cached Supporter unlock flag (<span class="inline-code">is_supporter</span>).</td>
+                    <td>Remember your UI preferences and preserve unlocked appearance options offline.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="inline-code">ZXing Core</span> (On-Device)</td>
+                    <td>Barcode bitmaps generated and cached locally on your device.</td>
+                    <td>Render scannable barcodes inside the app and <span class="inline-code">KardoWidget</span>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--sky">3</span>
+              <h2>Android System Backup</h2>
+            </div>
+            <p>
+              Kardo uses Android's standard backup setting (<span class="inline-code">android:allowBackup="true"</span>). Depending on your device settings, Android may back up Kardo's local app data to your <strong>personal Google account</strong> or transfer it directly to a new device during setup.
+            </p>
+            <p>
+              This backup process is handled entirely by Android and your Google account; the developer cannot access your backups. You can manage or disable app backups at any time in your Android system settings (for example, Settings → Google → Backup, depending on your device and OS version).
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--peach">4</span>
+              <h2>In-App Purchases &amp; Google Play Billing</h2>
+            </div>
+            <p>
+              All core barcode storage and home screen widget features are free to use. Kardo offers an optional, one-time "Supporter Unlock" in-app purchase to unlock additional visual theme packs and custom widget top pill text.
+            </p>
+            <ul>
+              <li>All purchase transactions are processed exclusively by <strong>Google Play Billing</strong> under Google's terms and privacy policy.</li>
+              <li>Kardo <strong>never</strong> accesses, receives, or stores your credit card numbers, bank details, billing addresses, or other financial information.</li>
+              <li>The app only queries Google Play locally to verify or restore your purchase entitlement and caches a local boolean flag (<span class="inline-code">is_supporter</span>) in DataStore Preferences.</li>
+            </ul>
+            <p class="callout callout--sky">
+              For details on how Google handles payment and billing data, please review
+              <a class="ext-link" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--lilac">5</span>
+              <h2>Device Permissions &amp; Screen Brightness</h2>
+            </div>
+            <p>
+              Kardo follows the principle of least privilege and does <strong>not</strong> request any sensitive runtime permissions:
+            </p>
+            <ul>
+              <li>No camera, microphone, location (GPS), contacts, phone, SMS, or external storage permissions are requested.</li>
+              <li>On the barcode preview screen (<span class="inline-code">BarcodePreviewScreen</span>), Kardo temporarily increases brightness for <strong>the app window only</strong> to improve scanner readability and restores the previous brightness when you leave or pause the screen. This does not require system settings modification permission.</li>
+              <li>Home screen widget deep links (<span class="inline-code">kardo://</span>) only route internally to the app's preview or list screens and do not send data to external websites.</li>
+            </ul>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--coral">6</span>
+              <h2>Data Retention &amp; Deletion</h2>
+            </div>
+            <p>Because your data is stored strictly on your device, you remain in complete control and can delete it at any time:</p>
+            <ul>
+              <li><strong>Delete individual barcodes:</strong> Open any barcode in Kardo, tap Delete, and confirm. It is immediately removed from local storage and the widget.</li>
+              <li><strong>Clear all app data:</strong> Go to Android Settings → Apps → Kardo → Storage → Clear data.</li>
+              <li><strong>Uninstall the app:</strong> Uninstalling Kardo permanently deletes all locally stored barcodes and preferences from your device.</li>
+            </ul>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--aqua">7</span>
+              <h2>Children's Privacy</h2>
+            </div>
+            <p>
+              Kardo does not collect personal information from users of any age. Consequently, we do not knowingly collect personal information from children under 13 (or the applicable age defined by local law).
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--lime">8</span>
+              <h2>Changes to This Policy</h2>
+            </div>
+            <p>
+              If we update this Privacy Policy to reflect app changes or legal requirements, we will publish the revised policy on this page and update the Effective Date shown above.
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <div class="section-header">
+              <span class="section-num section-num--pink">9</span>
+              <h2>Contact Us</h2>
+            </div>
+            <p>If you have any questions or feedback about this Privacy Policy or how Kardo handles data, please contact the developer:</p>
+            <ul>
+              <li>Developer: <strong>LiHan</strong></li>
+              <li>Email: <a class="ext-link" href="mailto:encorex32268@gmail.com">encorex32268@gmail.com</a></li>
+              <li>GitHub: <a class="ext-link" href="https://github.com/encorex32268/Kardo" target="_blank" rel="noopener noreferrer">github.com/encorex32268/Kardo</a></li>
+            </ul>
+            <div class="contact-actions">
+              <a class="tp-btn tp-btn--yellow" href="mailto:encorex32268@gmail.com">Send Email</a>
+              <a class="tp-btn tp-btn--sky" href="https://github.com/encorex32268/Kardo" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        © 2026 Kardo (<span class="mono">com.lihan.kardo</span>) · Developed by LiHan
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var langButtons = document.querySelectorAll('[data-set-lang]');
+      var themeToggle = document.getElementById('themeToggle');
+      var themeIcon = document.getElementById('themeIcon');
+
+      function applyLanguage(lang) {
+        var normalized = lang === 'en' ? 'en' : 'zh';
+        html.setAttribute('lang', normalized === 'en' ? 'en' : 'zh-Hant');
+        document.title = normalized === 'en'
+          ? 'Kardo Privacy Policy'
+          : 'Kardo 隱私權政策｜Privacy Policy';
+
+        langButtons.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === normalized ? 'true' : 'false');
+        });
+      }
+
+      function getEffectiveTheme() {
+        var explicit = html.getAttribute('data-theme');
+        if (explicit === 'dark' || explicit === 'light') {
+          return explicit;
+        }
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+      }
+
+      function updateThemeButton() {
+        var current = getEffectiveTheme();
+        var isDark = current === 'dark';
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        var zhLabel = document.getElementById('themeLabelZh');
+        var enLabel = document.getElementById('themeLabelEn');
+        if (zhLabel) zhLabel.textContent = isDark ? '淺色' : '深色';
+        if (enLabel) enLabel.textContent = isDark ? 'Light' : 'Dark';
+      }
+
+      // Initialize language from URL query param (?lang=en or ?lang=zh)
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = params.get('lang');
+      applyLanguage(queryLang === 'en' ? 'en' : 'zh');
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextLang = btn.getAttribute('data-set-lang');
+          applyLanguage(nextLang);
+          if (window.history && window.history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.set('lang', nextLang);
+            window.history.replaceState({}, '', url.toString());
+          }
+        });
+      });
+
+      // Initialize theme toggle
+      updateThemeButton();
+      themeToggle.addEventListener('click', function () {
+        var nextTheme = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', nextTheme);
+        updateThemeButton();
+      });
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+          if (!html.getAttribute('data-theme')) {
+            updateThemeButton();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
